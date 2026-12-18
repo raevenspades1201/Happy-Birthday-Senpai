@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ead8">
+  <title>A Little Birthday Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="paper-texture"></div>
+  <header class="topbar">
+    <a class="brand" href="#home">✿ little birthday book</a>
+    <nav aria-label="Main navigation">
+      <a href="#memories">Memories</a><a href="#moon">The stars</a><a href="#songs">Soundtrack</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-section" id="home">
+      <div class="hero-stamp">A SPECIAL EDITION<br><span>JUST FOR YOU</span></div>
+      <p class="eyebrow">a day worth keeping</p>
+      <h1>Today is <em>your</em><br>little universe.</h1>
+      <p class="hero-copy">A scrapbook of moments, wishes, music, and all the lovely things that make you you.</p>
+      <a class="button primary" href="#wish">Turn the page <span>↘</span></a>
+      <div class="hero-polaroid tilt-right">
+        <div class="photo-placeholder hero-photo"><span>your favorite memory<br>goes here ♡</span></div>
+        <p>the beginning of another chapter</p>
+      </div>
+      <span class="doodle star-doodle">✳</span><span class="doodle heart-doodle">♡</span>
+    </section>
+
+    <section class="page-section wish-section" id="wish">
+      <div class="section-heading">
+        <p class="eyebrow">page one · make a wish</p>
+        <h2>A little birthday magic.</h2>
+        <p>Take a breath, make a wish, and blow out the candle.</p>
+      </div>
+      <div class="cake-card paper-card">
+        <div class="tape"></div>
+        <div class="cake-scene" aria-label="Birthday cake with a candle">
+          <div class="flame" id="flame"><span></span></div>
+          <div class="candle"></div>
+          <div class="cake-top"></div><div class="cake-body"><i></i><i></i><i></i></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p class="wish-message" id="wishMessage">Your wish is waiting ✨</p>
+        <div class="button-row">
+          <button class="button primary" id="blowButton">Blow out the candle</button>
+          <button class="button secondary" id="micButton">Use my microphone</button>
+        </div>
+        <p class="small-note" id="micStatus">You can tap the button, or allow microphone access and blow gently.</p>
+      </div>
+    </section>
+
+    <section class="page-section" id="memories">
+      <div class="section-heading">
+        <p class="eyebrow">page two · little pieces of time</p>
+        <h2>Collected moments.</h2>
+        <p>Some things are too lovely to leave in the camera roll.</p>
+      </div>
+      <div class="memory-layout">
+        <div class="polaroid main-polaroid">
+          <div class="carousel-frame" id="carouselFrame"><div class="empty-photo"><span>♡</span><br>Add your photographs below</div></div>
+          <p id="photoCaption">little moments, big memories</p>
+          <span class="photo-count" id="photoCount">0 / 0</span>
+        </div>
+        <div class="carousel-controls">
+          <button class="round-button" id="prevPhoto" aria-label="Previous photo">←</button>
+          <button class="round-button" id="nextPhoto" aria-label="Next photo">→</button>
+        </div>
+      </div>
+      <div class="upload-row">
+        <label class="button secondary upload-button">＋ Add photos<input type="file" id="photoUpload" accept="image/*" multiple></label>
+        <span class="small-note">Choose photos from your device. They stay in this browser session.</span>
+      </div>
+      <div class="scratch-area">
+        <div>
+          <p class="eyebrow">a secret tucked away</p>
+          <h3>Scratch to discover.</h3>
+          <p>There's something hiding underneath. Use your finger or mouse to gently scratch the paper away.</p>
+          <label class="button secondary upload-button">Choose a secret photo<input type="file" id="scratchUpload" accept="image/*"></label>
+        </div>
+        <div class="scratch-polaroid">
+          <div class="scratch-wrap">
+            <img id="secretImage" alt="Hidden surprise" src="">
+            <canvas id="scratchCanvas" aria-label="Scratch this surface to reveal the hidden photograph"></canvas>
+            <div class="scratch-empty" id="scratchEmpty">your surprise<br>will appear here ♡</div>
+          </div>
+          <p>something just for you</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section moon-section" id="moon">
+      <div class="section-heading">
+        <p class="eyebrow">page three · written in the sky</p>
+        <h2>The moon on your day.</h2>
+        <p>Every birthday belongs to its own little piece of the universe.</p>
+      </div>
+      <div class="moon-card paper-card">
+        <div class="moon-art" id="moonArt"><span>☾</span></div>
+        <div class="moon-info">
+          <label for="birthdayInput">Your birthday</label>
+          <input type="date" id="birthdayInput" value="2000-01-01">
+          <p class="moon-phase" id="moonPhase">New Moon</p>
+          <p id="moonDescription">A fresh beginning, full of possibility.</p>
+          <div class="age-divider"></div>
+          <p class="eyebrow">another trip around the sun</p>
+          <div class="age-number" id="ageNumber">—</div>
+          <p id="ageLabel">your age</p>
+          <p class="live-age" id="liveAge"></p>
+        </div>
+      </div>
+      <p class="small-note centered">Moon phase is an approximate calculation based on the date entered.</p>
+    </section>
+
+    <section class="page-section letter-section" id="letter">
+      <div class="section-heading">
+        <p class="eyebrow">page four · something from the heart</p>
+        <h2>A letter, just for you.</h2>
+        <p>Some words deserve their own envelope.</p>
+      </div>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="letter-paper">
+            <p class="eyebrow">to someone wonderful</p>
+            <h3>A little note for you</h3>
+            <p id="letterPreview">I hope this next chapter brings you gentleness, courage, laughter, and a thousand reasons to smile.</p>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-heart">♡</div>
+        </div>
+        <button class="button primary" id="openLetter">Open your letter</button>
+      </div>
+      <div class="letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+        <div class="letter-modal-card">
+          <button class="close-modal" id="closeLetter" aria-label="Close letter">×</button>
+          <p class="eyebrow">a note to keep</p>
+          <h3 id="letterTitle">Dear you,</h3>
+          <div class="letter-body" id="letterBody">Happy birthday! ♡
+
+I hope you never forget how much goodness you bring into the world simply by being yourself.
+
+May this new chapter give you room to grow, to explore, to rest, and to become everything you dream of becoming. I hope you find joy in the little things, bravery when life feels uncertain, and people who make you feel at home.
+
+Keep choosing yourself. Keep making wishes. There is so much waiting for you.
+
+With love,
+Someone who thinks you're wonderful ♡</div>
+          <p class="signature">with love, always ♡</p>
+        </div>
+      </div>
+      <p class="small-note centered">Edit the letter in <code>script.js</code> to make it personal.</p>
+    </section>
+
+    <section class="page-section songs-section" id="songs">
+      <div class="section-heading">
+        <p class="eyebrow">page five · the soundtrack</p>
+        <h2>Little songs for you.</h2>
+        <p>Add a Spotify track and let the memories have a soundtrack.</p>
+      </div>
+      <div class="song-form paper-card">
+        <label for="spotifyUrl">Paste a Spotify song link</label>
+        <div class="song-input-row"><input type="url" id="spotifyUrl" placeholder="https://open.spotify.com/track/..." autocomplete="url"><button class="button primary" id="addSong">Add song ＋</button></div>
+        <p class="small-note" id="songStatus">Track links work best. Each song appears below as an embedded Spotify player.</p>
+      </div>
+      <div class="song-list" id="songList"><div class="empty-songs">Your birthday soundtrack starts here ♫</div></div>
+    </section>
+
+    <footer class="footer">
+      <div>✿</div>
+      <p>Made with a little paper, a little magic, and a lot of love.</p>
+      <a href="#home">Back to the beginning ↑</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
