@@ -83,7 +83,7 @@ async function startMicrophone() {
 
         if (wishMessage) {
             wishMessage.textContent =
-                "Please allow microphone access to blow out the candle!";
+                "You gotta use microphone to blow the candle, Mr. birthday boy!";
         }
     }
 }
