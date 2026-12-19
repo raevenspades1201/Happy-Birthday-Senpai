@@ -15,24 +15,34 @@ let isBlownOut = false;
 let loudFrames = 0;
 let audioUnlocked = false;
 
-
 // =====================================
-// UNLOCK AUDIO AFTER FIRST PAGE TAP
+// UNLOCK AUDIO ON FIRST PAGE INTERACTION
 // =====================================
 
-document.addEventListener("click", async () => {
+async function unlockBirthdayAudio() {
     if (audioUnlocked || !birthdaySong) return;
 
     try {
+        birthdaySong.muted = true;
+
         await birthdaySong.play();
+
         birthdaySong.pause();
         birthdaySong.currentTime = 0;
+        birthdaySong.muted = false;
+
         audioUnlocked = true;
-        console.log("Birthday song is ready!");
+
+        console.log("Birthday audio unlocked!");
+
     } catch (error) {
-        console.log("Audio could not be unlocked:", error);
+        birthdaySong.muted = false;
+        console.log("Audio unlock failed. Will retry:", error);
     }
-}, { once: true });
+}
+
+document.addEventListener("pointerdown", unlockBirthdayAudio);
+
 
 
 // =====================================
