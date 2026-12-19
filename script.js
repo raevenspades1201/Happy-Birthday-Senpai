@@ -15,6 +15,7 @@ let isBlownOut = false;
 let loudFrames = 0;
 let audioUnlocked = false;
 
+
 // =====================================
 // UNLOCK AUDIO ON FIRST PAGE INTERACTION
 // =====================================
@@ -24,7 +25,6 @@ async function unlockBirthdayAudio() {
 
     try {
         birthdaySong.muted = true;
-
         await birthdaySong.play();
 
         birthdaySong.pause();
@@ -32,17 +32,15 @@ async function unlockBirthdayAudio() {
         birthdaySong.muted = false;
 
         audioUnlocked = true;
-
         console.log("Birthday audio unlocked!");
 
     } catch (error) {
         birthdaySong.muted = false;
-        console.log("Audio unlock failed. Will retry:", error);
+        console.log("Audio unlock failed:", error);
     }
 }
 
 document.addEventListener("pointerdown", unlockBirthdayAudio);
-
 
 
 // =====================================
@@ -76,6 +74,13 @@ async function startMicrophone() {
         microphone.connect(analyser);
 
         micActive = true;
+
+        // Show wish instruction after microphone permission
+        if (wishMessage) {
+            wishMessage.textContent =
+                "Feel this moment and make a wish as you blow your candle ♡";
+        }
+
         detectBlowing();
 
     } catch (error) {
@@ -134,10 +139,12 @@ function extinguishCandle() {
     isBlownOut = true;
     micActive = false;
 
+    // Extinguish flame
     if (flame) {
         flame.classList.add("out");
     }
 
+    // Display birthday message
     if (wishMessage) {
         wishMessage.textContent =
             "Happy birthday, mon cher... Happy 23rd... I love you ♡";
@@ -148,7 +155,7 @@ function extinguishCandle() {
         birthdaySong.currentTime = 0;
 
         birthdaySong.play().catch(error => {
-            console.log("Song playback was blocked:", error);
+            console.log("Song playback failed:", error);
             if (wishMessage) {
                 wishMessage.textContent +=
                     " Please tap the page once to start the song ♡";
@@ -161,11 +168,12 @@ function extinguishCandle() {
         micStream.getTracks().forEach(track => track.stop());
     }
 
+    // Close audio context
     if (audioContext && audioContext.state !== "closed") {
         audioContext.close();
     }
 
-    // Scroll to the song section if it exists
+    // Scroll to song section if available
     const songList = document.getElementById("songList");
 
     if (songList) {
