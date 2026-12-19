@@ -1,141 +1,149 @@
 
- // ==========================================
- // BIRTHDAY CANDLE + AUTOMATIC MICROPHONE
- // ==========================================
+// =====================================
+// BIRTHDAY CANDLE + AUTOMATIC SONG
+// =====================================
 
-const flame = document.getElementById('flame');
-const wishMessage = document.getElementById('wishMessage');
-const birthdaySong = document.getElementById('birthdaySong');
+const flame = document.getElementById("flame");
+const wishMessage = document.getElementById("wishMessage");
+const birthdaySong = document.getElementById("birthdaySong");
 
 let audioContext;
 let analyser;
 let micStream;
 let micActive = false;
 let isBlownOut = false;
+let loudFrames = 0;
+let audioUnlocked = false;
 
-// ==========================================
-// PREPARE BIRTHDAY SONG
-// ==========================================
 
-if (birthdaySong) {
-    birthdaySong.volume = 1;
-    birthdaySong.loop = false;
-    birthdaySong.preload = 'auto';
+// =====================================
+// UNLOCK AUDIO AFTER FIRST PAGE TAP
+// =====================================
 
-    birthdaySong.addEventListener('error', () => {
-        console.error('Could not load birthday song. Check the MP3 filename and path.');
-    });
-}
+document.addEventListener("click", async () => {
+    if (audioUnlocked || !birthdaySong) return;
 
-// ==========================================
-// MICROPHONE INITIALIZATION
-// ==========================================
+    try {
+        await birthdaySong.play();
+        birthdaySong.pause();
+        birthdaySong.currentTime = 0;
+        audioUnlocked = true;
+        console.log("Birthday song is ready!");
+    } catch (error) {
+        console.log("Audio could not be unlocked:", error);
+    }
+}, { once: true });
+
+
+// =====================================
+// START MICROPHONE
+// =====================================
 
 async function startMicrophone() {
-
     if (!navigator.mediaDevices?.getUserMedia) {
-        console.error('Microphone requires HTTPS or localhost.');
+        console.log("Microphone is not supported.");
         return;
     }
 
     try {
-
         micStream = await navigator.mediaDevices.getUserMedia({
             audio: true
         });
 
-        audioContext = new (
-            window.AudioContext || window.webkitAudioContext
-        )();
+        audioContext = new (window.AudioContext ||
+            window.webkitAudioContext)();
 
-        analyser = audioContext.createAnalyser();
-        analyser.fftSize = 1024;
-
-        const source = audioContext.createMediaStreamSource(micStream);
-        source.connect(analyser);
-
-        micActive = true;
-
-        if (wishMessage) {
-            wishMessage.textContent =
-                'Make your wish and blow out the candle...';
+        if (audioContext.state === "suspended") {
+            await audioContext.resume();
         }
 
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 2048;
+
+        const microphone =
+            audioContext.createMediaStreamSource(micStream);
+
+        microphone.connect(analyser);
+
+        micActive = true;
         detectBlowing();
 
     } catch (error) {
-
-        console.error('Microphone permission was not granted:', error);
+        console.error("Microphone permission error:", error);
 
         if (wishMessage) {
             wishMessage.textContent =
-                'Turn on your microphone, Mr. Charles!';
+                "Please allow microphone access to blow out the candle!";
         }
-
     }
 }
 
-// ==========================================
-// BLOW DETECTION
-// ==========================================
+
+// =====================================
+// DETECT BLOWING
+// =====================================
 
 function detectBlowing() {
+    if (!micActive || isBlownOut) return;
 
-    const samples = new Uint8Array(analyser.fftSize);
-    let loudFrames = 0;
+    const dataArray = new Uint8Array(analyser.fftSize);
 
-    function listen() {
+    analyser.getByteTimeDomainData(dataArray);
 
-        if (!micActive || isBlownOut) return;
+    let sum = 0;
 
-        analyser.getByteTimeDomainData(samples);
-
-        let sum = 0;
-
-        for (const value of samples) {
-            const n = (value - 128) / 128;
-            sum += n * n;
-        }
-
-        const volume = Math.sqrt(sum / samples.length);
-
-        if (volume > 0.13) {
-            loudFrames++;
-        } else {
-            loudFrames = Math.max(0, loudFrames - 1);
-        }
-
-        if (loudFrames > 7) {
-            extinguishCandle();
-            return;
-        }
-
-        requestAnimationFrame(listen);
+    for (let i = 0; i < dataArray.length; i++) {
+        const normalized = (dataArray[i] - 128) / 128;
+        sum += normalized * normalized;
     }
 
-    listen();
+    const volume = Math.sqrt(sum / dataArray.length);
+
+    if (volume > 0.13) {
+        loudFrames++;
+    } else {
+        loudFrames = 0;
+    }
+
+    if (loudFrames > 7) {
+        extinguishCandle();
+        return;
+    }
+
+    requestAnimationFrame(detectBlowing);
 }
 
-// ==========================================
-// EXTINGUISH CANDLE + PLAY SONG
-// ==========================================
 
-async function extinguishCandle() {
+// =====================================
+// EXTINGUISH CANDLE
+// =====================================
 
+function extinguishCandle() {
     if (isBlownOut) return;
 
     isBlownOut = true;
     micActive = false;
 
-    // Extinguish candle
     if (flame) {
-        flame.classList.add('out');
+        flame.classList.add("out");
     }
 
-    // Birthday message
     if (wishMessage) {
         wishMessage.textContent =
-            'Happy birthday, mon cher... Happy 23rd... I love you ♡';
+            "Happy birthday, mon cher... Happy 23rd... I love you ♡";
+    }
+
+    // Play the complete uploaded MP3
+    if (birthdaySong) {
+        birthdaySong.currentTime = 0;
+
+        birthdaySong.play().catch(error => {
+            console.log("Song playback was blocked:", error);
+            if (wishMessage) {
+                wishMessage.textContent +=
+                    " Please tap the page once to start the song ♡";
+            }
+        });
     }
 
     // Stop microphone
@@ -143,39 +151,24 @@ async function extinguishCandle() {
         micStream.getTracks().forEach(track => track.stop());
     }
 
-    // Close microphone audio context
-    if (audioContext && audioContext.state !== 'closed') {
-        await audioContext.close();
+    if (audioContext && audioContext.state !== "closed") {
+        audioContext.close();
     }
 
-    // Play the full birthday song
-    if (birthdaySong) {
-
-        try {
-            birthdaySong.currentTime = 0;
-            await birthdaySong.play();
-            console.log('Birthday song is playing!');
-        } catch (error) {
-            console.warn('Browser blocked automatic playback:', error);
-        }
-
-    } else {
-        console.error('Birthday audio element not found.');
-    }
-
-    // Scroll to song list if present
-    const songList = document.getElementById('songList');
+    // Scroll to the song section if it exists
+    const songList = document.getElementById("songList");
 
     if (songList) {
         songList.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
+            behavior: "smooth",
+            block: "center"
         });
     }
 }
 
-// ==========================================
-// AUTOMATIC START
-// ==========================================
 
-window.addEventListener('load', startMicrophone);
+// =====================================
+// AUTOMATIC MICROPHONE REQUEST
+// =====================================
+
+window.addEventListener("load", startMicrophone);
