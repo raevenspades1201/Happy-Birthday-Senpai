@@ -1,7 +1,7 @@
 
-// ==========================================
-// BIRTHDAY CANDLE + AUTOMATIC MICROPHONE
-// ==========================================
+ // ==========================================
+ // BIRTHDAY CANDLE + AUTOMATIC MICROPHONE
+ // ==========================================
 
 const flame = document.getElementById('flame');
 const wishMessage = document.getElementById('wishMessage');
@@ -12,6 +12,20 @@ let analyser;
 let micStream;
 let micActive = false;
 let isBlownOut = false;
+
+// ==========================================
+// PREPARE BIRTHDAY SONG
+// ==========================================
+
+if (birthdaySong) {
+    birthdaySong.volume = 1;
+    birthdaySong.loop = false;
+    birthdaySong.preload = 'auto';
+
+    birthdaySong.addEventListener('error', () => {
+        console.error('Could not load birthday song. Check the MP3 filename and path.');
+    });
+}
 
 // ==========================================
 // MICROPHONE INITIALIZATION
@@ -103,10 +117,10 @@ function detectBlowing() {
 }
 
 // ==========================================
-// EXTINGUISH CANDLE + PLAY BIRTHDAY SONG
+// EXTINGUISH CANDLE + PLAY SONG
 // ==========================================
 
-function extinguishCandle() {
+async function extinguishCandle() {
 
     if (isBlownOut) return;
 
@@ -118,7 +132,7 @@ function extinguishCandle() {
         flame.classList.add('out');
     }
 
-    // Show birthday message
+    // Birthday message
     if (wishMessage) {
         wishMessage.textContent =
             'Happy birthday, mon cher... Happy 23rd... I love you ♡';
@@ -131,23 +145,25 @@ function extinguishCandle() {
 
     // Close microphone audio context
     if (audioContext && audioContext.state !== 'closed') {
-        audioContext.close();
+        await audioContext.close();
     }
 
-    // Play the complete MP3 song
+    // Play the full birthday song
     if (birthdaySong) {
 
-        birthdaySong.currentTime = 0;
-
-        birthdaySong.play().catch(error => {
-            console.warn('Automatic playback was blocked:', error);
-        });
+        try {
+            birthdaySong.currentTime = 0;
+            await birthdaySong.play();
+            console.log('Birthday song is playing!');
+        } catch (error) {
+            console.warn('Browser blocked automatic playback:', error);
+        }
 
     } else {
         console.error('Birthday audio element not found.');
     }
 
-    // Scroll to song list if it exists
+    // Scroll to song list if present
     const songList = document.getElementById('songList');
 
     if (songList) {
