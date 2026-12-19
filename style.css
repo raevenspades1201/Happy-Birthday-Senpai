@@ -1,0 +1,222 @@
+
+/* CAKE STYLES — ORIGINAL DESIGN */
+
+/* COLORS */
+:root {
+    --paper: #8bd0ff;
+    --paper2: #85c9db;
+    --ink: #000000;
+    --muted: #001567;
+    --rose: #0d22c3;
+    --rose-dark: #080038;
+    --green: #04024d;
+    --line: #0b0b6f;
+    --shadow: 0 18px 45px #6c50301a;
+}
+
+/* GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+/* CAKE CARD */
+.paper-card {
+    background: var(--paper2);
+    border: 1px solid #767eec;
+    box-shadow: var(--shadow);
+    padding: 32px;
+    position: relative;
+}
+
+.cake-card {
+    max-width: 590px;
+    margin: auto;
+    text-align: center;
+}
+
+.tape {
+    position: absolute;
+    width: 90px;
+    height: 25px;
+    background: #d6c39d99;
+    top: -12px;
+    left: calc(50% - 45px);
+    transform: rotate(-3deg);
+}
+
+/* CAKE SCENE */
+.cake-scene {
+    height: 205px;
+    position: relative;
+    width: 240px;
+    margin: 5px auto 8px;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 20px;
+    left: 14px;
+    width: 212px;
+    height: 16px;
+    border-radius: 50%;
+    background: #dfcbb0;
+    border-bottom: 4px solid #c8b294;
+}
+
+.cake-body {
+    position: absolute;
+    bottom: 36px;
+    left: 42px;
+    width: 156px;
+    height: 82px;
+    border-radius: 12px 12px 20px 20px;
+    background: repeating-linear-gradient(
+        180deg,
+        #2a1906 0 18px,
+        #190e01 18px 27px
+    );
+    box-shadow: inset 0 -8px #160f00;
+}
+
+.cake-body:before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -4px;
+    width: 164px;
+    height: 22px;
+    border-radius: 50%;
+    background: #190e01;
+}
+
+.cake-body i {
+    position: relative;
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #190e01;
+    margin: 9px 7px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 108px;
+    left: 42px;
+    width: 156px;
+    height: 22px;
+    border-radius: 50%;
+    background: #190e01;
+    z-index: 1;
+}
+
+/* CANDLE */
+.candle {
+    position: absolute;
+    z-index: 2;
+    bottom: 125px;
+    left: 116px;
+    height: 48px;
+    width: 9px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff 0 5px,
+        #030865 5px 9px
+    );
+    border-radius: 3px;
+}
+
+/* FLAME */
+.flame {
+    position: absolute;
+    z-index: 3;
+    bottom: 169px;
+    left: 113px;
+    width: 16px;
+    height: 25px;
+    background: #f6a63e;
+    border-radius: 60% 40% 60% 40%;
+    transform: rotate(8deg);
+    box-shadow: 0 0 20px #ffbd5b;
+    animation: flicker .7s infinite alternate;
+}
+
+.flame span {
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    background: #fff1b4;
+    border-radius: 50%;
+    left: 5px;
+    top: 8px;
+}
+
+@keyframes flicker {
+    to {
+        transform: rotate(-8deg) scale(.9);
+    }
+}
+
+/* EXTINGUISHED FLAME */
+.flame.out {
+    display: none;
+}
+
+/* BIRTHDAY MESSAGE */
+.wish-message {
+    font: 26px "Caveat", cursive;
+    color: var(--rose-dark);
+    margin: 8px 0 16px;
+}
+
+/* BUTTONS */
+.button {
+    border: 0;
+    border-radius: 3px;
+    padding: 12px 19px;
+    font: 600 12px "DM Sans", sans-serif;
+    letter-spacing: .3px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    transition: transform .2s, background .2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.primary {
+    background: var(--rose);
+    color: rgb(34, 31, 175);
+}
+
+.primary:hover {
+    background: var(--rose-dark);
+}
+
+.secondary {
+    background: #767eec;
+    color: var(--ink);
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.small-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 13px 0 0;
+}
+
+/* HIDDEN ELEMENTS */
+.hidden {
+    display: none !important;
+}

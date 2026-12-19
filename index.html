@@ -1,0 +1,98 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4ead8">
+
+  <title>A Birthday Wish ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cake.css">
+</head>
+
+<body>
+
+  <main>
+
+    <!-- BIRTHDAY CAKE SECTION -->
+
+    <section class="page-section wish-section" id="wish">
+
+      <div class="section-heading">
+        <p class="eyebrow">Hi Senpai! I made this cake just for you ♡</p>
+
+        <p>I hope you like chocolate</p>
+
+        <p>Take a breath and take a moment to make a wish as you blow out the candle.</p>
+      </div>
+
+      <div class="cake-card paper-card">
+
+        <div class="tape"></div>
+
+        <!-- ORIGINAL CAKE DESIGN -->
+
+        <div class="cake-scene" aria-label="Birthday cake with a candle">
+
+          <div class="flame" id="flame">
+            <span></span>
+          </div>
+
+          <div class="candle"></div>
+
+          <div class="cake-top"></div>
+
+          <div class="cake-body">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+
+          <div class="cake-plate"></div>
+
+        </div>
+
+        <!-- BIRTHDAY MESSAGE -->
+
+        <p class="wish-message" id="wishMessage">
+          Btw, you gotta use microphone for this heh...
+        </p>
+
+        <!-- CAKE CONTROLS -->
+
+     
+
+        <!-- SPOTIFY BIRTHDAY SONG -->
+
+        <div id="birthdaySong" class="hidden">
+
+          <h3>Happy Birthday! ♡</h3>
+
+          <p>A little song just for you.</p>
+
+          <div id="spotifyPlayer"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+<audio id="birthdaySong" preload="auto">
+    <source src="./birthday-song.mp3" type="audio/mpeg">
+</audio>
+  <script src="script.js"></script>
+
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<div id="birthdaySpotifyPlayer"></div>
+</body>
+</html>
